@@ -1,0 +1,29 @@
+{{ block title }}Instructions{{ endblock }}
+{{ block content }}
+<p>There is one task for you to do today. You will be presented with a series of {{ num_decisions }}
+investment choices. For each choice, there will be two options to choose from: Option A and Option B.
+Some options may have a higher payout, while others have a lower probability to pay out.
+For example, you may be presented with:</p>
+
+<div class="card mb-3"><div class="card-body">
+    <b>Option A:</b> 95% chance of receiving 5 dollars.<br>
+    <b>Option B:</b> 50% chance of receiving 13.5 dollars, 50% chance of receiving nothing.
+</div></div>
+
+{{ if pay }}
+<p>One of these investment choices will be chosen randomly at the end of the study, and you will be paid
+according to the decision that you made. For example, if you chose to get a 50% chance to receive 13.5 dollars and
+a 50% chance to receive nothing, we will use a random number generator to see if you receive your money.
+If you win that lottery, we will pay you 13.5 dollars. If you don’t, you will not receive any money.</p>
+{{ else }}
+<p>One of these investment choices will be chosen randomly at the end of the study. The choices in this study
+are hypothetical, so no money will be paid out.</p>
+{{ endif }}
+
+{{ if time_pressure }}
+<p>You will only have {{ timeout }} seconds to choose which option you would like. If time runs out before your
+decision, no decision will be recorded. If that investment choice gets selected at the end of the study,
+no money will be paid out.</p>
+{{ endif }}
+{{ next_button }}
+{{ endblock }}

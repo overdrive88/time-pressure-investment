@@ -1,0 +1,54 @@
+{{ block title }}Comprehension Check{{ endblock }}
+{{ block content }}
+{{ formfield 'comp_paid' }}
+{{ formfield 'comp_options' }}
+{{ if time_pressure }}{{ formfield 'comp_time' }}{{ endif }}
+<input type="hidden" name="comp_wrong_selections" value="0">
+<div id="comp-messages" class="mb-3"></div>
+{{ next_button }}
+{{ endblock }}
+
+{{ block scripts }}
+<script>
+    // "Next" stays greyed out until every answer is correct. A message appears under the
+    // questions for each wrong answer. We also count wrong selections (hidden field).
+    (function () {
+        var rules = js_vars.comp_rules;
+        var form = document.getElementById('form');
+        var next = form.querySelector('button[type=submit], .otree-btn-next');
+        var counter = form.querySelector('[name=comp_wrong_selections]');
+        var msgBox = document.getElementById('comp-messages');
+        var wrong = 0;
+        if (counter) counter.value = 0;
+
+        function selected(name) {
+            var el = form.querySelector('input[name=' + name + ']:checked');
+            return el ? el.value : null;
+        }
+        function refresh() {
+            var ok = true, html = '';
+            Object.keys(rules).forEach(function (name) {
+                var v = selected(name);
+                if (v !== rules[name].correct) ok = false;
+                if (v !== null && v !== rules[name].correct) {
+                    html += '<div class="alert alert-danger">' + rules[name].message + '</div>';
+                }
+            });
+            msgBox.innerHTML = html;
+            next.disabled = !ok;
+        }
+        Object.keys(rules).forEach(function (name) {
+            form.querySelectorAll('input[name=' + name + ']').forEach(function (r) {
+                r.addEventListener('change', function () {
+                    if (r.value !== rules[name].correct) {
+                        wrong += 1;
+                        if (counter) counter.value = wrong;
+                    }
+                    refresh();
+                });
+            });
+        });
+        refresh();
+    })();
+</script>
+{{ endblock }}

@@ -1,0 +1,20 @@
+{{ block title }}Payout{{ endblock }}
+{{ block content }}
+<p>The decision that was selected was <b>Decision {{ info.trial }}</b>. In that decision, you could have chosen
+either <b>Option A</b>, a {{ info.a_prob }}% chance of being paid {{ info.a_amount }} dollars, or <b>Option B</b>,
+a {{ info.b_prob }}% chance of being paid {{ info.b_amount }} dollars and a {{ info.b_miss }}% chance to receive nothing.</p>
+
+{{ if info.timed_out }}
+<p>You didn’t choose any option before time ran out, so you didn’t receive any payment.</p>
+{{ else }}
+<p>You chose <b>Option {{ info.choice }}</b>. We used a random number generator,
+{{ if info.won }}
+and you were selected to receive payment.
+You will receive your payment within the coming days.
+{{ else }}
+and unfortunately, you were not selected to receive any payment.
+{{ endif }}
+</p>
+{{ endif }}
+{{ next_button }}
+{{ endblock }}

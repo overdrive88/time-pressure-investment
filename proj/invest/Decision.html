@@ -1,0 +1,64 @@
+{{ block title }}{{ if practice }}Practice decision{{ else }}Investment decision{{ endif }}{{ endblock }}
+{{ block content }}
+{{ if practice }}<p><b>This is a practice decision. It does not count.</b></p>{{ endif }}
+
+<div class="row g-3 mb-3">
+    <div class="col-12 col-md-6">
+        <div class="option-card">
+            <h4>Option A</h4>
+            <div class="amount">{{ a_amount }}</div>
+            <div class="detail">{{ a_prob }}% chance to pay out,<br>{{ a_miss }}% chance to receive nothing.</div>
+            <button type="submit" name="choice" value="A" class="btn btn-primary btn-lg w-100 mt-3">Choose Option A</button>
+        </div>
+    </div>
+    <div class="col-12 col-md-6">
+        <div class="option-card">
+            <h4>Option B</h4>
+            <div class="amount">{{ b_amount }}</div>
+            <div class="detail">{{ b_prob }}% chance to pay out,<br>{{ b_miss }}% chance to receive nothing.</div>
+            <button type="submit" name="choice" value="B" class="btn btn-primary btn-lg w-100 mt-3">Choose Option B</button>
+        </div>
+    </div>
+</div>
+
+<input type="hidden" name="rt_ms" id="id_rt_ms" value="">
+{{ endblock }}
+
+{{ block scripts }}
+<script>
+    // Client-side response time: from page shown to the moment an option is clicked.
+    // (A timeout submission bypasses this handler, so rt_ms stays empty for timeouts.)
+    var t0 = performance.now();
+    document.getElementById('form').addEventListener('submit', function () {
+        document.getElementById('id_rt_ms').value = Math.round(performance.now() - t0);
+    });
+
+    // Show the countdown as "10 Seconds" (oTree's default is 0:10).
+    (function () {
+        var el = document.querySelector('.otree-timer__time-left');
+        if (!el) return;
+        function fmt() {
+            var m = /^(\d+):(\d+)$/.exec(el.textContent.trim());
+            if (m) {
+                var secs = parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
+                el.textContent = secs + (secs === 1 ? ' Second' : ' Seconds');
+            }
+        }
+        fmt();
+        new MutationObserver(fmt).observe(el, {childList: true, characterData: true, subtree: true});
+    })();
+
+    // After a timed-out decision, say so next to the timer; it fades after two seconds.
+    if (js_vars.ran_out) {
+        var timer = document.querySelector('.otree-timer');
+        if (timer) {
+            var msg = document.createElement('span');
+            msg.textContent = ' You Ran Out of Time!';
+            msg.style.cssText = 'color:#b00020;font-weight:700;transition:opacity .6s;margin-left:.5rem';
+            timer.appendChild(msg);
+            setTimeout(function () { msg.style.opacity = 0; }, 2000);
+            setTimeout(function () { msg.remove(); }, 2700);
+        }
+    }
+</script>
+{{ endblock }}

@@ -1,0 +1,7 @@
+{{ block title }}Thank you{{ endblock }}
+{{ block content }}
+<p>Thank you for participating in our study. We hope that you have a good day.</p>
+{{ if completion_code }}<p>Completion code: <b>{{ completion_code }}</b></p>{{ endif }}
+{{ if completion_url }}<p><a href="{{ completion_url }}">Return to the study platform</a></p>{{ endif }}
+<button class="otree-btn-next btn btn-primary btn-large">Exit</button>
+{{ endblock }}
