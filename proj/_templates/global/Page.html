@@ -16,6 +16,8 @@
     .choice-label { display: block; border: 2px solid #888; border-radius: 8px; padding: .9rem 1rem;
                     cursor: pointer; font-size: 1.2rem; margin-bottom: .6rem; }
     .choice-label:has(input:checked) { border-color: #0d6efd; background: #e7f0ff; }
+    /* Participants never see oTree's development "Debug info" panel. */
+    .debug-info, #_js-errors-alert, #_restart-link { display: none !important; }
     .placeholder-box { border: 2px dashed #b00; background: #fff6f6; padding: 1rem; border-radius: 8px; }
 </style>
 {{ endblock }}
