@@ -1,4 +1,4 @@
-# Time pressure, age, and risky investment choice (oTree)
+# Time pressure, age, and investment choice (oTree)
 
 A between-subjects experiment (age group x time pressure / no time pressure). Participants make ten
 choices between Option A (95% chance of a payout) and Option B (a lower chance of a larger payout).
@@ -12,7 +12,8 @@ Then download or clone this repo and:
 
 | System | Start the study | Run the tests |
 |---|---|---|
-| Windows | double-click `run.bat` | `.un.ps1 -Test` |
+| Windows | double-click `run.bat` | `.
+un.ps1 -Test` |
 | macOS / Linux | `./run.sh` | `./run.sh test` |
 
 The first run creates a private Python environment and installs oTree (about two minutes). After that it
