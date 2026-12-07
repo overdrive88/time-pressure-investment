@@ -17,7 +17,7 @@ _BASE = dict(
 SESSION_CONFIGS = [
     dict(
         name='time_pressure_invest',
-        display_name='Time pressure & investment choice',
+        display_name='RANDOMIZED treatment: Time pressure & investment choice',
         **_BASE,
     ),
     dict(
@@ -65,9 +65,42 @@ USE_POINTS = False
 ADMIN_USERNAME = 'admin'
 ADMIN_PASSWORD = environ.get('OTREE_ADMIN_PASSWORD')
 
-DEMO_PAGE_INTRO_HTML = """
-<p>Time pressure and risky investment choice. Use the two DEMO links to click
-through each condition, or the first link for the real (randomised) design.</p>
+# Clicking a config on the demo page jumps straight to the first participant's start screen
+# (skipping oTree's "session links" page). If anything goes wrong it falls back to the normal flow.
+DEMO_PAGE_INTRO_HTML = r"""
+<p>Click a link to start as a participant. The first link randomises the condition by age group;
+the DEMO links force one condition.</p>
+<div id="demo-status" class="text-muted"></div>
+<script>
+(function () {
+    document.addEventListener('click', function (ev) {
+        var link = ev.target.closest && ev.target.closest('a.session-config');
+        if (!link || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.button) return;
+        ev.preventDefault();
+        var original = link.href, name = original.replace(/\/+$/, '').split('/').pop();
+        var status = document.getElementById('demo-status');
+        status.textContent = 'Creating session...';
+        var proto = location.protocol === 'https:' ? 'wss' : 'ws';
+        var ws = new WebSocket(proto + '://' + location.host + '/create_demo_session');
+        ws.onopen = function () { ws.send(JSON.stringify({session_config: name})); };
+        ws.onerror = function () { location.href = original; };
+        ws.onmessage = async function (m) {
+            var d = JSON.parse(m.data);
+            if (d.progress) { status.textContent = d.progress; return; }
+            if (d.session_url) {
+                try {
+                    var html = await (await fetch(d.session_url)).text();
+                    var hit = html.match(/\/InitializeParticipant\/\w+/);
+                    if (hit) { location.href = hit[0]; return; }
+                } catch (e) {}
+                location.href = d.session_url;
+            } else {
+                location.href = original;  // let oTree show its own error message
+            }
+        };
+    });
+})();
+</script>
 """
 
 SECRET_KEY = '5295758245192'
