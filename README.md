@@ -5,22 +5,31 @@ choices between Option A (95% chance of a payout) and Option B (a lower chance o
 Eight decisions have B's expected value $2 above A's, two have it $2 below (chosen at random per
 participant, shown in random order). One decision is drawn and paid out.
 
-## Setup (Windows PowerShell)
+## Quick start
 
-Requires Python 3.10+.
+Install [Python 3.10+](https://www.python.org/downloads/) first (on Windows, tick "Add python.exe to PATH").
+Then download or clone this repo and:
+
+| System | Start the study | Run the tests |
+|---|---|---|
+| Windows | double-click `run.bat` | `.un.ps1 -Test` |
+| macOS / Linux | `./run.sh` | `./run.sh test` |
+
+The first run creates a private Python environment and installs oTree (about two minutes). After that it
+starts immediately. Open **http://localhost:8000** in your browser and click a config. Press Ctrl+C
+(or close the window) to stop.
+
+Manual setup, if you prefer:
 
 ```powershell
-git clone <this repo>
-cd <repo>
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r proj\requirements.txt requests
+.\.venv\Scripts\Activate.ps1        # macOS/Linux: source .venv/bin/activate
+pip install -r proj/requirements.txt
 cd proj
-otree devserver          # http://localhost:8000
+otree devserver
 ```
 
-`requests` is only needed for the bot tests. Activating the venv matters: `devserver` launches a
-second `otree` process by name.
+Activating the venv matters: `devserver` launches a second `otree` process by name.
 
 ## Configs
 
@@ -28,6 +37,8 @@ second `otree` process by name.
 * `demo_time_pressure`, `demo_no_pressure` – force one condition for click-through
 
 ## Test
+
+From `proj/` with the environment active:
 
 ```powershell
 otree test time_pressure_invest      # bots: no consent, retry, timeout, no pressure
